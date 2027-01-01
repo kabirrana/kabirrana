@@ -1,31 +1,41 @@
-name: Generate Snake
+name: Connect 4 Game
 
 on:
-  schedule:
-    - cron: "0 0 * * *"
+  issues:
+    types: [opened]
   workflow_dispatch:
 
 jobs:
-  build:
+  play:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'connect4:')
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate GitHub Snake SVG
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-
-      - name: Push Snake to output branch
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
+      - name: Process move & update README
+        id: game
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_TITLE: ${{ github.event.issue.title || 'connect4: refresh' }}
+          PLAYER: ${{ github.event.issue.user.login || github.repository_owner }}
+        run: python3 .github/scripts/connect4.py
+
+      - name: Commit updated board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md .github/connect4_state.json
+          git diff --cached --quiet || (git commit -m "Connect 4 move by @${{ github.event.issue.user.login || github.repository_owner }}" && git push)
+
+      - name: Reply & close issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPLY: ${{ steps.game.outputs.reply }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "$REPLY"
+          gh issue close "$ISSUE_NUMBER"
