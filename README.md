@@ -70,9 +70,8 @@
 
 ### At a Glance
 
-- **Currently Learning:** following all roadmaps from random channels and dying
-- **Off-screen:** Gaming & chilling
-- **Vibe:** *This too shall pass*
+- **Currently Learning:** How to move on 
+- **Off-screen:** Games khelta hoon gaane sunta hoon 
 
 </td>
     </tr>
