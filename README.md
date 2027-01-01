@@ -61,7 +61,7 @@
     <tr>
       <td align="center" valign="middle" width="320">
         <img
-          src="[[https://static2.klipy.com/ii/d7aec6f6f171607374b2065c836f92f4/79/58/GSXJ5WY6.gif](https://klipy.com/gifs/hatsune-miku-oshi-no-ko)](https://static2.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/84/a5/IclXt6y249aDFwyNRSK8.gif)"
+          src="https://static2.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/84/a5/IclXt6y249aDFwyNRSK8.gif"
           width="280"
           alt="Asta"
         />
