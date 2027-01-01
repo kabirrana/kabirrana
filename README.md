@@ -4,7 +4,7 @@
 <div align="center">
   <img
     src="https://media.discordapp.net/attachments/1084177751059214418/1368511834033885184/STK-20250122-WA0006.webp?ex=6b381336&is=6b36c1b6&hm=c2f1cdcc8312a36e96729d005b6a06405e8202056489ac7620d1891651aa19ab&animated=true"
-    width="100%"
+    width="50%"
     alt="Header Banner"
   />
 </div>
